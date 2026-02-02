@@ -117,3 +117,48 @@ h1 {
 .label-score {
   margin-bottom: 2rem;
 }
+
+@media (max-width: 600px) {
+
+  .again {
+    top: 1rem;
+    left: 1rem;
+    font-size: 1rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    margin-bottom: 1rem;
+  }
+
+  .number {
+    margin-bottom: 1rem;
+  }
+
+  .main {
+    display: inline;
+    justify-content: space-around;
+  }
+
+  .guess {
+    font-size: 2rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .check {
+    font-size: 1rem;
+  }
+
+  .box2 {
+    font-size: 2rem;
+    max-width: auto;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+}
