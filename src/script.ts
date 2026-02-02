@@ -1,6 +1,6 @@
 let score: number = 20;
 let highScore: number = 0;
-const randNum: number = Math.floor((Math.random() * 20) + 1);
+let randNum: number = Math.floor((Math.random() * 20) + 1);
 const randNumElement = document.querySelector<HTMLDivElement>(".number");
 const scoreElement = document.querySelector(".score");
 const highScoreElement = document.querySelector(".highscore");
@@ -33,4 +33,14 @@ document.querySelector(".check")?.addEventListener("click", function () {
         scoreElement.textContent = score.toString();
         message.textContent = "Too High!";
     }
+});
+
+document.querySelector(".again")?.addEventListener("click", function () {
+    score = 20;
+    scoreElement.textContent = score.toString();
+    randNum = Math.floor((Math.random() * 20) + 1);
+    randNumElement.textContent = "?";
+    message.textContent = "Start guessing...!";
+    randNumElement.style.width = "15rem";
+    document.body.style.backgroundColor = "#222";
 });
