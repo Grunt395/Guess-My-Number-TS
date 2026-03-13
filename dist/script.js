@@ -1,4 +1,3 @@
-var _a, _b;
 let score = 20;
 let highScore = 0;
 let randNum = Math.floor((Math.random() * 20) + 1);
@@ -7,10 +6,12 @@ const scoreElement = document.querySelector(".score");
 const highScoreElement = document.querySelector(".highscore");
 const guess = document.querySelector(".guess");
 const message = document.querySelector(".message");
+const checkBtn = document.querySelector(".check");
+const againBtn = document.querySelector(".again");
 if (!randNumElement || !scoreElement || !highScoreElement || !guess || !message) {
     throw "Error - null element";
 }
-(_a = document.querySelector(".check")) === null || _a === void 0 ? void 0 : _a.addEventListener("click", function () {
+checkBtn.addEventListener("click", function () {
     if (Number(guess.value) === randNum) {
         message.textContent = "You Win!";
         randNumElement.textContent = randNum.toString();
@@ -32,7 +33,7 @@ if (!randNumElement || !scoreElement || !highScoreElement || !guess || !message)
         message.textContent = "Too High!";
     }
 });
-(_b = document.querySelector(".again")) === null || _b === void 0 ? void 0 : _b.addEventListener("click", function () {
+againBtn.addEventListener("click", function () {
     score = 20;
     scoreElement.textContent = score.toString();
     randNum = Math.floor((Math.random() * 20) + 1);

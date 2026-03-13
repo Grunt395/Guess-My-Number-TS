@@ -1,17 +1,25 @@
+// Numeric Variables
 let score: number = 20;
 let highScore: number = 0;
 let randNum: number = Math.floor((Math.random() * 20) + 1);
-const randNumElement = document.querySelector<HTMLDivElement>(".number");
-const scoreElement = document.querySelector(".score");
-const highScoreElement = document.querySelector(".highscore");
-const guess = document.querySelector<HTMLInputElement>(".guess");
-const message = document.querySelector(".message");
 
+//Element Variables
+const randNumElement = document.querySelector(".number") as HTMLDivElement;
+const scoreElement = document.querySelector(".score") as HTMLSpanElement;
+const highScoreElement = document.querySelector(".highscore") as HTMLSpanElement;
+const guess = document.querySelector(".guess") as HTMLInputElement;
+const message = document.querySelector(".message") as HTMLParagraphElement;
+
+const checkBtn = document.querySelector(".check") as HTMLButtonElement;
+const againBtn = document.querySelector(".again") as HTMLButtonElement;
+
+// Check if Elements are Null
 if (!randNumElement || !scoreElement || !highScoreElement || !guess || !message) {
     throw "Error - null element";
 }
 
-document.querySelector(".check")?.addEventListener("click", function () {
+// Check Number Button
+checkBtn.addEventListener("click", function () {
     if (Number(guess.value) === randNum) {
         message.textContent = "You Win!";
         randNumElement.textContent = randNum.toString();
@@ -35,7 +43,8 @@ document.querySelector(".check")?.addEventListener("click", function () {
     }
 });
 
-document.querySelector(".again")?.addEventListener("click", function () {
+// Again Button for New Game
+againBtn.addEventListener("click", function () {
     score = 20;
     scoreElement.textContent = score.toString();
     randNum = Math.floor((Math.random() * 20) + 1);
